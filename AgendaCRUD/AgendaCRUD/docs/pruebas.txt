@@ -1,0 +1,13 @@
+OK: Archivo inicial vacio
+OK: Create y Read
+OK: Nombre duplicado rechazado
+OK: Telefono duplicado rechazado
+OK: Update
+OK: Delete
+OK: Persistencia
+OK: Archivo de texto sin residuos
+OK: Telefono invalido rechazado
+OK: Create y Read en interfaz
+OK: Update en interfaz
+OK: Delete en interfaz
+OK: Persistencia desde interfaz

@@ -1,0 +1,30 @@
+digraph G {
+  rankdir=TB; nodesep=0.8; ranksep=0.9; dpi=200;
+  node [shape=plain fontname="DejaVu Sans" fontsize=11];
+  edge [fontname="DejaVu Sans" fontsize=10];
+  Main [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#FFFDE7">
+   <tr><td bgcolor="#F9E79F"><b>Main</b></td></tr><tr><td></td></tr>
+   <tr><td align="left" balign="left"><u>+ main(args: String[]): void</u></td></tr></table>>];
+  JFrame [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#F2F3F4"><tr><td><i>javax.swing.JFrame</i></td></tr></table>>];
+  Agenda [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#EAF2FB">
+   <tr><td bgcolor="#AED6F1"><b>AgendaGUI</b></td></tr>
+   <tr><td align="left" balign="left">- archivo: ArchivoContactos<br/>- nombre: JTextField<br/>- telefono: JTextField<br/>- modelo: DefaultTableModel<br/>- tabla: JTable<br/>- estado: JLabel<br/>- seleccionado: String</td></tr>
+   <tr><td align="left" balign="left">+ AgendaGUI(archivo: ArchivoContactos)<br/>- agregarBoton(panel: JPanel, texto: String, accion: Runnable): void<br/>- cargarTabla(): void<br/>- crear(): void<br/>- leer(): void<br/>- actualizar(): void<br/>- eliminar(): void<br/>- verificarSeleccion(): void<br/>- limpiar(): void<br/>- error(ex: Exception): void</td></tr></table>>];
+  Archivo [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#E9F7EF">
+   <tr><td bgcolor="#A9DFBF"><b>ArchivoContactos</b></td></tr>
+   <tr><td align="left" balign="left">- archivo: File</td></tr>
+   <tr><td align="left" balign="left">+ ArchivoContactos(ruta: String)<br/>+ create(nuevo: Contacto): void<br/>+ read(): ArrayList&lt;Contacto&gt;<br/>+ update(nombreOriginal: String, nuevo: Contacto): void<br/>+ delete(nombre: String): void<br/>- buscar(contactos: ArrayList&lt;Contacto&gt;, nombre: String): int<br/>- validarDuplicado(contactos: ArrayList&lt;Contacto&gt;, nuevo: Contacto, excluir: int): void<br/>- guardar(contactos: ArrayList&lt;Contacto&gt;): void</td></tr></table>>];
+  Contacto [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#FDEDEC">
+   <tr><td bgcolor="#F5B7B1"><b>Contacto</b></td></tr>
+   <tr><td align="left" balign="left">- nombre: String {readOnly}<br/>- telefono: String {readOnly}</td></tr>
+   <tr><td align="left" balign="left">+ Contacto(nombre: String, telefono: String)<br/>+ getNombre(): String<br/>+ getTelefono(): String<br/>+ toString(): String</td></tr></table>>];
+  Txt [shape=note style=filled fillcolor="#FFFFFF" fontsize=10 label="friendsContact.txt\nNombre!Telefono (UTF-8)"];
+  {rank=same; JFrame; Main}
+  Agenda -> JFrame [arrowhead=empty label=" hereda"];
+  Main -> Agenda [style=dashed arrowhead=vee label=" crea"];
+  Main -> Archivo [style=dashed arrowhead=vee label=" crea"];
+  Agenda -> Archivo [arrowhead=vee label=" 1  usa"];
+  Archivo -> Contacto [style=dashed arrowhead=vee label=" gestiona 0..*"];
+  Agenda -> Contacto [style=dashed arrowhead=vee label=" crea"];
+  Archivo -> Txt [style=dotted arrowhead=vee label=" lee/escribe\n(RandomAccessFile)"];
+}

@@ -1,0 +1,18 @@
+digraph G {
+  rankdir=LR; ordering=out; dpi=200; nodesep=0.35; ranksep=1.0;
+  node [fontname="DejaVu Sans" fontsize=11]; edge [fontname="DejaVu Sans" fontsize=9];
+  Usuario [shape=none label="" image="actor.png" xlabel="Usuario" width=0.6 height=1.0 fixedsize=true];
+  subgraph cluster_s { label=<<b>Sistema: Agenda de contactos (friendsContact.txt)</b>>; style=rounded; color="#555555"; fontsize=12; fontname="DejaVu Sans";
+    node [shape=ellipse style=filled fillcolor="#EAF2FB" color="#2E86C1"];
+    C [label="Crear contacto\n(Create)"]; R [label="Consultar contactos\n(Read)"];
+    U [label="Modificar contacto\n(Update)"]; D [label="Eliminar contacto\n(Delete)"]; L [label="Limpiar formulario"];
+    node [fillcolor="#E9F7EF" color="#239B56"];
+    V [label="Validar datos (nombre,\nteléfono de 10 dígitos,\nsin duplicados)"]; A [label="Leer / escribir\narchivo de texto"];
+    S [label="Seleccionar contacto\nen la tabla"]; Q [label="Confirmar\neliminación"];
+  }
+  Usuario -> C [arrowhead=none]; Usuario -> R [arrowhead=none]; Usuario -> U [arrowhead=none]; Usuario -> D [arrowhead=none]; Usuario -> L [arrowhead=none];
+  edge [style=dashed arrowhead=vee];
+  C -> V [label="«include»"]; U -> V [label="«include»"];
+  U -> S [label="«include»"]; D -> S [label="«include»"]; D -> Q [label="«include»"];
+  C -> A [label="«include»"]; R -> A [label="«include»"]; U -> A [label="«include»"]; D -> A [label="«include»"];
+}
